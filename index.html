@@ -86,6 +86,16 @@ a{color:var(--color-link);text-underline-offset:3px}a:hover{color:var(--color-li
   nav a{font-size:17px !important}
   nav a:first-child{font-size:19px !important}
 }
+/* Top menu hover: the label turns violet and its letters roll up one by one,
+   a copy of each letter (drawn with text-shadow) sliding in from below. */
+.nav-roll{transition:color .3s ease}
+.nav-roll:hover,.nav-roll:focus-visible{color:var(--color-link) !important;text-decoration:none}
+.nav-roll-in{display:inline-flex;overflow:hidden;line-height:1.2;padding-bottom:.08em}
+.nav-roll-in .sp{width:.28em}
+.nav-roll-in span{display:inline-block;text-shadow:0 1.2em currentColor;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.nav-roll:hover .nav-roll-in span,.nav-roll:focus-visible .nav-roll-in span{transform:translateY(-1.2em)}
+.nav-roll-in span:nth-child(1){transition-delay:0ms}.nav-roll-in span:nth-child(2){transition-delay:18ms}.nav-roll-in span:nth-child(3){transition-delay:36ms}.nav-roll-in span:nth-child(4){transition-delay:54ms}.nav-roll-in span:nth-child(5){transition-delay:72ms}.nav-roll-in span:nth-child(6){transition-delay:90ms}.nav-roll-in span:nth-child(7){transition-delay:108ms}.nav-roll-in span:nth-child(8){transition-delay:126ms}.nav-roll-in span:nth-child(9){transition-delay:144ms}.nav-roll-in span:nth-child(10){transition-delay:162ms}.nav-roll-in span:nth-child(11){transition-delay:180ms}.nav-roll-in span:nth-child(12){transition-delay:198ms}
+@media (prefers-reduced-motion:reduce){.nav-roll-in span{transition:none}.nav-roll:hover .nav-roll-in span,.nav-roll:focus-visible .nav-roll-in span{transform:none}}
 /* News: cards, three per row across the full content width; two on tablets, one on phones. */
 .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px;align-items:start}
 .news-grid > sc-for{display:contents}
@@ -117,12 +127,12 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
 <div style="min-height:100vh;display:flex;flex-direction:column;background:var(--color-bg);color:var(--color-text)">
 
 <nav style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:14px 32px;background:color-mix(in srgb, var(--color-bg) 85%, transparent);backdrop-filter:blur(12px);max-width:1200px;width:100%;margin:0 auto">
-  <a href="/home" onClick="{{ go.home }}" style="font-weight:500;font-size:28.5px;letter-spacing:-.01em;color:var(--color-text);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px" style-hover="text-decoration:underline">Garza Lab</a>
-  <a href="/research" onClick="{{ go.research }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.research }}" style-hover="text-decoration:underline">Research</a>
-  <a href="/team" onClick="{{ go.team }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.team }}" style-hover="text-decoration:underline">Team</a>
-  <a href="/publications" onClick="{{ go.publications }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.publications }}" style-hover="text-decoration:underline">Publications</a>
-  <a href="/news" onClick="{{ go.news }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.news }}" style-hover="text-decoration:underline">News</a>
-  <a href="/contact" onClick="{{ go.contact }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.contact }}" style-hover="text-decoration:underline">Contact</a>
+  <a class="nav-roll" aria-label="Garza Lab" href="/home" onClick="{{ go.home }}" style="font-weight:500;font-size:28.5px;letter-spacing:-.01em;color:var(--color-text);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px"><span class="nav-roll-in" aria-hidden="true"><span>G</span><span>a</span><span>r</span><span>z</span><span>a</span><span class="sp"></span><span>L</span><span>a</span><span>b</span></span></a>
+  <a class="nav-roll" aria-label="Research" href="/research" onClick="{{ go.research }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.research }}"><span class="nav-roll-in" aria-hidden="true"><span>R</span><span>e</span><span>s</span><span>e</span><span>a</span><span>r</span><span>c</span><span>h</span></span></a>
+  <a class="nav-roll" aria-label="Team" href="/team" onClick="{{ go.team }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.team }}"><span class="nav-roll-in" aria-hidden="true"><span>T</span><span>e</span><span>a</span><span>m</span></span></a>
+  <a class="nav-roll" aria-label="Publications" href="/publications" onClick="{{ go.publications }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.publications }}"><span class="nav-roll-in" aria-hidden="true"><span>P</span><span>u</span><span>b</span><span>l</span><span>i</span><span>c</span><span>a</span><span>t</span><span>i</span><span>o</span><span>n</span><span>s</span></span></a>
+  <a class="nav-roll" aria-label="News" href="/news" onClick="{{ go.news }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.news }}"><span class="nav-roll-in" aria-hidden="true"><span>N</span><span>e</span><span>w</span><span>s</span></span></a>
+  <a class="nav-roll" aria-label="Contact" href="/contact" onClick="{{ go.contact }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.contact }}"><span class="nav-roll-in" aria-hidden="true"><span>C</span><span>o</span><span>n</span><span>t</span><span>a</span><span>c</span><span>t</span></span></a>
 </nav>
 
 <main ref="{{ mainRef }}" style="flex:1;width:100%">
