@@ -60,8 +60,12 @@ a{color:var(--color-link);text-underline-offset:3px}a:hover{color:var(--color-li
 /* Home hero: E6 trajectory loop (transparent video) straddling the black band.
    --md-overlap is the share of the video that sits over the band; E6 fills 22-83%
    of the frame's height, so .44 puts the band edge through the protein's lower part. */
-:root{--md-size:min(560px,44vw);--md-overlap:.44}
-.md-hero{margin-inline:calc(50% - 50vw);display:grid;grid-template-columns:minmax(0,1fr) var(--md-size);gap:40px 56px;align-items:center;padding:32px max(32px, calc(50vw - 568px)) 0}
+/* Page width: content runs up to 1680px with gutters that grow with the
+   screen, so wide monitors are filled rather than framed by empty margins.
+   --edge is the inset that lines full-bleed bands up with that content. */
+:root{--page-max:1680px;--gutter:clamp(20px,4vw,72px);--edge:max(var(--gutter), calc(50vw - var(--page-max) / 2 + var(--gutter)))}
+:root{--md-size:min(640px,42vw);--md-overlap:.44}
+.md-hero{margin-inline:calc(50% - 50vw);display:grid;grid-template-columns:minmax(0,1fr) var(--md-size);gap:40px 56px;align-items:center;padding:32px var(--edge) 0}
 .md-hero-text{padding:40px 0}
 .md-hero-media{position:relative;z-index:1;align-self:end;margin-bottom:calc(var(--md-size) * var(--md-overlap) * -1)}
 .md-hero-media video{display:block;width:100%;aspect-ratio:1/1;object-fit:contain}
@@ -105,6 +109,7 @@ a{color:var(--color-link);text-underline-offset:3px}a:hover{color:var(--color-li
 .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 32px;align-items:start}
 @media (max-width:900px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.team-grid{grid-template-columns:1fr;gap:48px}}
+@media (min-width:1400px){.team-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('site-anim');</script>
 <script>
@@ -126,7 +131,7 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
 </helmet>
 <div style="min-height:100vh;display:flex;flex-direction:column;background:var(--color-bg);color:var(--color-text)">
 
-<nav style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:14px 32px;background:color-mix(in srgb, var(--color-bg) 85%, transparent);backdrop-filter:blur(12px);max-width:1200px;width:100%;margin:0 auto">
+<nav style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:14px var(--gutter);background:color-mix(in srgb, var(--color-bg) 85%, transparent);backdrop-filter:blur(12px);max-width:var(--page-max);width:100%;margin:0 auto">
   <a class="nav-roll" aria-label="Garza Lab" href="/home" onClick="{{ go.home }}" style="font-weight:500;font-size:28.5px;letter-spacing:-.01em;color:var(--color-text);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px"><span class="nav-roll-in" aria-hidden="true"><span>G</span><span>a</span><span>r</span><span>z</span><span>a</span><span class="sp"></span><span>L</span><span>a</span><span>b</span></span></a>
   <a class="nav-roll" aria-label="Research" href="/research" onClick="{{ go.research }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.research }}"><span class="nav-roll-in" aria-hidden="true"><span>R</span><span>e</span><span>s</span><span>e</span><span>a</span><span>r</span><span>c</span><span>h</span></span></a>
   <a class="nav-roll" aria-label="Team" href="/team" onClick="{{ go.team }}" style="font-size:25.5px;font-weight:500;letter-spacing:-.02em;text-decoration:none;color:{{ navColor.team }}"><span class="nav-roll-in" aria-hidden="true"><span>T</span><span>e</span><span>a</span><span>m</span></span></a>
@@ -139,10 +144,10 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
 
 <!-- ═══ HOME · A ═══ -->
 <sc-if value="{{ isHomeA }}" hint-placeholder-val="{{ true }}">
-<div data-screen-label="Home A" style="max-width:1200px;margin:0 auto;padding:0 32px">
+<div data-screen-label="Home A" style="max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter)">
   <section class="md-hero">
     <div class="md-hero-text">
-      <h1 style="font-size:clamp(48px,9vw,116px);font-weight:500;line-height:.94;letter-spacing:-.018em;font-kerning:normal;font-feature-settings:'kern' 1;white-space:nowrap;margin:0 0 24px">Garza Lab</h1>
+      <h1 style="font-size:clamp(48px,8vw,150px);font-weight:500;line-height:.94;letter-spacing:-.018em;font-kerning:normal;font-feature-settings:'kern' 1;white-space:nowrap;margin:0 0 24px">Garza Lab</h1>
       <div style="font-size:clamp(16px,1.5vw,20px);line-height:1.5;color:var(--color-text)">
         <div style="color:var(--color-text);font-size:clamp(22px,3vw,40px);font-weight:500;line-height:1.05;letter-spacing:-.025em;margin-bottom:10px">Pomona College</div>
         <div>Department of Chemistry</div>
@@ -154,7 +159,7 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
     </div>
   </section>
 
-  <section class="md-band" style="margin-inline:calc(50% - 50vw);padding:80px max(32px, calc(50vw - 568px)) 96px;background:var(--color-deep);color:var(--color-primary)">
+  <section class="md-band" style="margin-inline:calc(50% - 50vw);padding:80px var(--edge) 96px;background:var(--color-deep);color:var(--color-primary)">
     <div class="md-band-text">
       <p class="md-band-lead" style="font-weight:500;line-height:1.16;letter-spacing:-.025em;margin:0;text-wrap:pretty">Leveraging computational chemistry to study protein dynamics and design novel therapeutics for complex biological targets.</p>
     </div>
@@ -187,7 +192,7 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
     <div style="border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm)"><img src="https://garzalab.weebly.com/uploads/1/5/5/1/155162279/garzalabphotowithhouk_orig.jpeg" alt="Garza Lab with Dr. Kendall Houk" style="width:100%;aspect-ratio:4/3;object-fit:cover"></div>
     <div style="max-width:520px">
       <h2 style="font-size:28px;font-weight:500;line-height:1.15;letter-spacing:-.015em;margin:0 0 18px">The Garzanians</h2>
-      <p style="font-size:20px;line-height:1.5;margin:0;color:var(--color-text);text-wrap:pretty">The “Garzanian” name was born from Dr. Kendall Houk’s visit to Pomona College as the 2026 Robbins Lecturer. Houk, a founding father in the field of computational organic chemistry, recognized that Dr. Garza was doing more than just teaching: he was building a unique, high-energy culture of scientific excellence. During his visit, Houk dubbed the research group as the "Garzanians." The name stuck immediately, serving as a way to distinguish the contributions made towards computational chemistry from the Garza Lab.</p>
+      <p style="font-size:clamp(20px,1.3vw,24px);line-height:1.5;margin:0;color:var(--color-text);text-wrap:pretty">The “Garzanian” name was born from Dr. Kendall Houk’s visit to Pomona College as the 2026 Robbins Lecturer. Houk, a founding father in the field of computational organic chemistry, recognized that Dr. Garza was doing more than just teaching: he was building a unique, high-energy culture of scientific excellence. During his visit, Houk dubbed the research group as the "Garzanians." The name stuck immediately, serving as a way to distinguish the contributions made towards computational chemistry from the Garza Lab.</p>
     </div>
   </section>
 
@@ -196,19 +201,19 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
 
 <!-- ═══ RESEARCH ═══ -->
 <sc-if value="{{ isResearch }}" hint-placeholder-val="{{ false }}">
-<div data-screen-label="Research" style="max-width:1200px;margin:0 auto;padding:0 32px">
-  <section style="padding:80px 0 0;max-width:760px">
-    <h1 style="font-size:clamp(48px,9vw,116px);font-weight:500;line-height:.95;letter-spacing:-.035em;margin:0 0 24px">Research</h1>
-    <p style="font-size:20px;line-height:1.5;color:var(--color-text);margin:0 0 20px;text-wrap:pretty">The Garza Lab pursues a fundamental question at the intersection of computational biophysics and structure-based drug design: how are proteins regulated dynamically by ligand binding, post-translational modifications, and their molecular environment, and how can this knowledge be harnessed to develop better therapeutics?</p>
-    <p style="font-size:20px;line-height:1.5;color:var(--color-text);margin:0 0 20px;text-wrap:pretty">We utilize advanced molecular modeling and physics-based simulations to visualize protein motions at atomic resolution that are invisible to traditional experimental methods.</p>
-    <p style="font-size:20px;line-height:1.5;color:var(--color-text);margin:0;text-wrap:pretty">By combining the rigorous "Garzanian" approach with state-of-the-art computational tools, we seek to accelerate the development of life-saving treatments for diseases on all fronts. We welcome collaborations with researchers interested in atomic‑level characterization of biological processes and drug discovery.</p>
+<div data-screen-label="Research" style="max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter)">
+  <section style="padding:80px 0 0;max-width:1000px">
+    <h1 style="font-size:clamp(48px,8vw,150px);font-weight:500;line-height:.95;letter-spacing:-.035em;margin:0 0 24px">Research</h1>
+    <p style="font-size:clamp(20px,1.3vw,24px);line-height:1.5;color:var(--color-text);margin:0 0 20px;text-wrap:pretty">The Garza Lab pursues a fundamental question at the intersection of computational biophysics and structure-based drug design: how are proteins regulated dynamically by ligand binding, post-translational modifications, and their molecular environment, and how can this knowledge be harnessed to develop better therapeutics?</p>
+    <p style="font-size:clamp(20px,1.3vw,24px);line-height:1.5;color:var(--color-text);margin:0 0 20px;text-wrap:pretty">We utilize advanced molecular modeling and physics-based simulations to visualize protein motions at atomic resolution that are invisible to traditional experimental methods.</p>
+    <p style="font-size:clamp(20px,1.3vw,24px);line-height:1.5;color:var(--color-text);margin:0;text-wrap:pretty">By combining the rigorous "Garzanian" approach with state-of-the-art computational tools, we seek to accelerate the development of life-saving treatments for diseases on all fronts. We welcome collaborations with researchers interested in atomic‑level characterization of biological processes and drug discovery.</p>
   </section>
 
   <section style="padding:80px 0 0">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:start">
       <div>
         <h3 style="font-size:clamp(30px,3.6vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:0 0 14px">Intrinsically Disordered Proteins</h3>
-        <p style="font-size:20px;line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Intrinsically disordered proteins lack a single fixed structure, instead existing as an ensemble of rapidly interconverting conformations. Because they present no stable binding pocket, they remain largely undruggable by conventional structure-based drug design methods. We use molecular dynamics and enhanced sampling simulations to reveal conformations at the atomic level inaccessible by experiment. Recent work in our group has characterized a previously unidentified intrinsically disordered region of the HPV-16E6 oncoprotein.</p>
+        <p style="font-size:clamp(20px,1.3vw,24px);line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Intrinsically disordered proteins lack a single fixed structure, instead existing as an ensemble of rapidly interconverting conformations. Because they present no stable binding pocket, they remain largely undruggable by conventional structure-based drug design methods. We use molecular dynamics and enhanced sampling simulations to reveal conformations at the atomic level inaccessible by experiment. Recent work in our group has characterized a previously unidentified intrinsically disordered region of the HPV-16E6 oncoprotein.</p>
         <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-link);margin-bottom:6px">Selected work</div>
         <p style="font-size:14px;margin:0;color:var(--color-text)">Liam Kwak, Roberto A Garza-López, "Conformational Dynamics and Disorder of HPV-16 E6," <em>J. Phys. Chem. B</em> (2026), <a href="https://doi.org/10.1021/acs.jpcb.6c04908" target="_blank">10.1021/acs.jpcb.6c04908</a>.</p>
       </div>
@@ -218,7 +223,7 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
       <figure style="margin:0"><video data-md="uploads/research/mor-naloxone-368" role="img" poster="uploads/research/mor-naloxone-368-poster.webp" aria-label="Molecular dynamics of the mu-opioid receptor with naloxone bound in the orthosteric pocket and the negative allosteric modulator 368 above it in the extracellular vestibule" style="display:block;width:100%;aspect-ratio:1/1"></video></figure>
       <div>
         <h3 style="font-size:clamp(30px,3.6vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:0 0 14px">Allosteric Modulation</h3>
-        <p style="font-size:20px;line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Allosteric sites sit away from a protein’s primary binding pocket, yet ligands that occupy them can tune activity rather than switch it off, and because these sites are less conserved they offer selectivity that orthosteric drugs rarely achieve. The effect is kinetic as much as structural: an allosteric modulator can reshape how long an orthosteric ligand stays bound. We use unbinding kinetics simulations, which drive ligand release under an applied bias to recover residence times far longer than conventional MD can reach, together with pathway analysis to identify the residues that gate exit. Recent work in our group uncovered the molecular basis of μ-opioid receptor allosteric modulators using unbinding kinetics simulations.</p>
+        <p style="font-size:clamp(20px,1.3vw,24px);line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Allosteric sites sit away from a protein’s primary binding pocket, yet ligands that occupy them can tune activity rather than switch it off, and because these sites are less conserved they offer selectivity that orthosteric drugs rarely achieve. The effect is kinetic as much as structural: an allosteric modulator can reshape how long an orthosteric ligand stays bound. We use unbinding kinetics simulations, which drive ligand release under an applied bias to recover residence times far longer than conventional MD can reach, together with pathway analysis to identify the residues that gate exit. Recent work in our group uncovered the molecular basis of μ-opioid receptor allosteric modulators using unbinding kinetics simulations.</p>
         <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-link);margin-bottom:6px">Selected work</div>
         <p style="font-size:14px;margin:0;color:var(--color-text)">Liam Kwak, Roberto A Garza-López, "Mechanistic Basis of μ-Opioid Receptor Allosteric Modulation from Molecular Simulations", Preprint: ChemRxiv (2026), <a href="https://doi.org/10.26434/chemrxiv.15010296/v1" target="_blank">10.26434/chemrxiv.15010296/v1</a>.</p>
       </div>
@@ -227,7 +232,7 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:start;margin-top:80px">
       <div>
         <h3 style="font-size:clamp(30px,3.6vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:0 0 14px">Protein-Protein Interactions</h3>
-        <p style="font-size:20px;line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Protein-protein interactions organize nearly every cellular process, and the interfaces they form are often large, shallow and transient rather than pocket-like, which makes both their mechanism and their inhibition difficult to resolve experimentally. Identifying the specific residue contacts that hold an interface together is a prerequisite for disrupting or stabilizing it with a drug. We use physics-based molecular docking together with MD simulations to obtain time-series interaction data at atomic resolution, working with experimental collaborators to give mechanistic insight into binding. Recent work in our group has resolved the multivalent binding mechanism of the LRP1-fibrinogen interaction alongside QCM-D measurements.</p>
+        <p style="font-size:clamp(20px,1.3vw,24px);line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Protein-protein interactions organize nearly every cellular process, and the interfaces they form are often large, shallow and transient rather than pocket-like, which makes both their mechanism and their inhibition difficult to resolve experimentally. Identifying the specific residue contacts that hold an interface together is a prerequisite for disrupting or stabilizing it with a drug. We use physics-based molecular docking together with MD simulations to obtain time-series interaction data at atomic resolution, working with experimental collaborators to give mechanistic insight into binding. Recent work in our group has resolved the multivalent binding mechanism of the LRP1-fibrinogen interaction alongside QCM-D measurements.</p>
         <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-link);margin-bottom:6px">Selected work</div>
         <p style="font-size:14px;margin:0;color:var(--color-text)">Liam Kwak, Kevin Ye, Ananya Vinay, Gabby Lewis, Alyssa Yao, Daniel L Gao, Roberto A Garza-López, Malkiat S Johal, "Multivalent Binding Mechanism of LRP1-Fibrinogen Interaction Revealed by QCM-D and Molecular Dynamics", <em>Biophys. J.</em> <strong>125</strong>, 1059-1069, <a href="https://doi.org/10.1016/j.bpj.2026.01.008" target="_blank">10.1016/j.bpj.2026.01.008</a>.</p>
       </div>
@@ -238,7 +243,7 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
       <figure style="margin:0"><video data-md="uploads/research/tyrosinase-taxifolin" role="img" poster="uploads/research/tyrosinase-taxifolin-poster.webp" aria-label="Molecular dynamics of human tyrosinase with taxifolin bound, zooming from the whole enzyme into the dicopper active site: two copper ions bridged by peroxide and held by six histidines" style="display:block;width:100%;aspect-ratio:1/1"></video></figure>
       <div>
         <h3 style="font-size:clamp(30px,3.6vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:0 0 14px">Enzyme Catalysis</h3>
-        <p style="font-size:20px;line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Enzymes accelerate reactions by many orders of magnitude, and that catalytic power rests on precise arrangements of active-site residues, cofactors and metal centers that reorganize as substrate binds. Resolving how those contacts form, and how a small molecule can compete with them, is the basis for designing selective inhibitors. We combine induced-fit docking which allows the active site to relax around a candidate ligand, with QM/MM simulations to characterize binding modes and their energetics. Recent work in our group has resolved a Cu(II) dependent binding mechanism of flavonoids to human tyrosinase using induced-fit docking and QCM-D.</p>
+        <p style="font-size:clamp(20px,1.3vw,24px);line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Enzymes accelerate reactions by many orders of magnitude, and that catalytic power rests on precise arrangements of active-site residues, cofactors and metal centers that reorganize as substrate binds. Resolving how those contacts form, and how a small molecule can compete with them, is the basis for designing selective inhibitors. We combine induced-fit docking which allows the active site to relax around a candidate ligand, with QM/MM simulations to characterize binding modes and their energetics. Recent work in our group has resolved a Cu(II) dependent binding mechanism of flavonoids to human tyrosinase using induced-fit docking and QCM-D.</p>
         <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-link);margin-bottom:6px">Selected work</div>
         <p style="font-size:14px;margin:0;color:var(--color-text)">Ita Junhee Lee, Ian Tam, Ryan M Mooney, Tenley Overdeck, Liam Kwak, Roberto A Garza-López, Malkiat S Johal, "Quantitative Analysis of Flavonoid Binding to Tyrosinase by Quartz Crystal Microbalance and Molecular Dynamics," <em>Langmuir</em> (2026), <a href="https://doi.org/10.1021/acs.langmuir.6c04466" target="_blank">10.1021/acs.langmuir.6c04466</a>.</p>
       </div>
@@ -250,16 +255,16 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:start;margin-bottom:80px">
       <div>
         <h3 style="font-size:clamp(30px,3.6vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:0 0 14px">Computer-Aided Drug Design</h3>
-        <p style="font-size:20px;line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty"><em>In-silico</em> prediction of drug potency has emerged as a cost-efficient yet effective method during the early stages of drug design. We use computer-aided drug design (CADD) techniques such as physics-based high-throughput virtual screening (HTVS) to filter large databases of molecules for lead compounds and scaffolds. We use MD simulations and free energy calculations of lead compounds to inform future stages of drug development. Furthermore, we employ quantitative structure-activity relationship (QSAR) models to more efficiently process large datasets.</p>
+        <p style="font-size:clamp(20px,1.3vw,24px);line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty"><em>In-silico</em> prediction of drug potency has emerged as a cost-efficient yet effective method during the early stages of drug design. We use computer-aided drug design (CADD) techniques such as physics-based high-throughput virtual screening (HTVS) to filter large databases of molecules for lead compounds and scaffolds. We use MD simulations and free energy calculations of lead compounds to inform future stages of drug development. Furthermore, we employ quantitative structure-activity relationship (QSAR) models to more efficiently process large datasets.</p>
         <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-link);margin-bottom:6px">Selected work</div>
         <p style="font-size:14px;margin:0;color:var(--color-text)">Ian Tam, Andrew Chung, Liam Kwak, Roberto A Garza-López, "Structure-Based Virtual Screening for Small-Molecule Inhibitors of HPV-16 E6", Preprint: ChemRxiv (2026), <a href="https://doi.org/10.26434/chemrxiv-2026-64n5z" target="_blank">10.26434/chemrxiv-2026-64n5z</a>.</p>
       </div>
       <figure style="margin:0"><video data-md="uploads/research/e6-ligands" role="img" poster="uploads/research/e6-ligands-poster.webp" aria-label="Ten small molecules docked to HPV-16 E6, shown one at a time in its binding pocket on the protein surface" style="display:block;width:100%;aspect-ratio:1/1"></video></figure>
     </div>
 
-    <div style="max-width:760px">
+    <div style="max-width:1000px">
       <h3 style="font-size:clamp(30px,3.6vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:0 0 14px">Organometallic Inhibitors</h3>
-      <p style="font-size:20px;line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Small-molecule organometallic compounds can serve as potent inhibitors. We assess the viability of organometallic compounds synthesized by collaborators as potential therapeutics. In earlier work, we have shown the viability of copper (II)-chelated small molecules in inhibiting the SARS-CoV-2 main protease.</p>
+      <p style="font-size:clamp(20px,1.3vw,24px);line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Small-molecule organometallic compounds can serve as potent inhibitors. We assess the viability of organometallic compounds synthesized by collaborators as potential therapeutics. In earlier work, we have shown the viability of copper (II)-chelated small molecules in inhibiting the SARS-CoV-2 main protease.</p>
       <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-link);margin-bottom:6px">Selected work</div>
       <p style="font-size:14px;margin:0;color:var(--color-text)">Roberto A Garza-López, Liam Kwak, Andrew Chung, Gabriel L Ancajas, John J Kozak, Harry B Gray, "Copper(II) Inhibition of the SARS-CoV-2 Main Protease," <em>Nat. Sci.</em> <strong>5</strong>, e70012 (2025), <a href="https://doi.org/10.1002/ntls.70012" target="_blank">10.1002/ntls.70012</a>.</p>
     </div>
@@ -267,8 +272,8 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
 
   <section style="padding:80px 0 96px">
     <h2 style="font-size:clamp(30px,3.6vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:0 0 24px">Random Walks and Diffusion</h2>
-    <div style="max-width:760px">
-      <p style="font-size:20px;line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Diffusion-controlled processes such as electron transfer and exciton trapping on lattice structures are near-Markovian in nature. Modeling these processes as random walks can provide analytic formulas for properties such as mean-first passage time. We have developed random walk models for multi-layered two-dimensional and fractal lattices and applied them to a multitude of physically relevant systems.</p>
+    <div style="max-width:1000px">
+      <p style="font-size:clamp(20px,1.3vw,24px);line-height:1.5;color:var(--color-text);margin:0 0 18px;text-wrap:pretty">Diffusion-controlled processes such as electron transfer and exciton trapping on lattice structures are near-Markovian in nature. Modeling these processes as random walks can provide analytic formulas for properties such as mean-first passage time. We have developed random walk models for multi-layered two-dimensional and fractal lattices and applied them to a multitude of physically relevant systems.</p>
       <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-link);margin-bottom:6px">Selected works</div>
       <p style="font-size:14px;margin:0 0 10px;color:var(--color-text)">Roberto A Garza-López, Lawrence Chen, John J Kozak, "Markovian Model for Photoinduced Charge Separation in Dendritic Molecules," <em>Chem. Phys. Lett.: X</em> <strong>737</strong>, 100009 (2019), <a href="https://doi.org/10.1016/j.cpletx.2019.100009" target="_blank">10.1016/j.cpletx.2019.100009</a>.</p>
       <p style="font-size:14px;margin:0;color:var(--color-text)">John J Kozak, Roberto A Garza-López, Enrique Abad, "Lattice Statistical Theory of Random Walks on a Fractal-Like Geometry," <em>Phys. Rev. E</em> <strong>89</strong> (2016), <a href="https://doi.org/10.1103/PhysRevE.89.032147" target="_blank">10.1103/PhysRevE.89.032147</a>.</p>
@@ -279,9 +284,9 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
 
 <!-- ═══ TEAM ═══ -->
 <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
-<div data-screen-label="Team" style="max-width:1200px;margin:0 auto;padding:0 32px">
+<div data-screen-label="Team" style="max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter)">
   <section style="padding:88px 0 48px">
-    <h1 style="font-size:clamp(48px,9vw,116px);font-weight:500;line-height:.95;letter-spacing:-.035em;margin:0 0 20px">Team</h1>
+    <h1 style="font-size:clamp(48px,8vw,150px);font-weight:500;line-height:.95;letter-spacing:-.035em;margin:0 0 20px">Team</h1>
   </section>
 
   <div style="height:1px;background:linear-gradient(to right,transparent,var(--color-divider) 48px,var(--color-divider) calc(100% - 48px),transparent)"></div>
@@ -465,10 +470,10 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
 
 <!-- ═══ PUBLICATIONS ═══ -->
 <sc-if value="{{ isPubs }}" hint-placeholder-val="{{ false }}">
-<div data-screen-label="Publications" style="max-width:1200px;margin:0 auto;padding:0 32px">
-  <section style="padding:80px 0 40px;max-width:760px">
-    <h1 style="font-size:clamp(48px,9vw,116px);font-weight:500;line-height:.95;letter-spacing:-.035em;margin:0 0 20px">Publications</h1>
-    <p style="margin:0;color:var(--color-text);font-size:20px;line-height:1.5">Full list on <a href="https://www.researchgate.net/scientific-contributions/Roberto-A-Garza-Lopez-14360169" target="_blank">ResearchGate</a>.</p>
+<div data-screen-label="Publications" style="max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter)">
+  <section style="padding:80px 0 40px;max-width:1000px">
+    <h1 style="font-size:clamp(48px,8vw,150px);font-weight:500;line-height:.95;letter-spacing:-.035em;margin:0 0 20px">Publications</h1>
+    <p style="margin:0;color:var(--color-text);font-size:clamp(20px,1.3vw,24px);line-height:1.5">Full list on <a href="https://www.researchgate.net/scientific-contributions/Roberto-A-Garza-Lopez-14360169" target="_blank">ResearchGate</a>.</p>
   </section>
   <section style="padding-bottom:96px">
     <sc-for list="{{ pubYears }}" as="y" hint-placeholder-count="4">
@@ -491,9 +496,9 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
 
 <!-- ═══ NEWS ═══ -->
 <sc-if value="{{ isNews }}" hint-placeholder-val="{{ false }}">
-<div data-screen-label="News" style="max-width:1200px;margin:0 auto;padding:0 32px">
+<div data-screen-label="News" style="max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter)">
   <section style="padding:80px 0 40px">
-    <h1 style="font-size:clamp(48px,9vw,116px);font-weight:500;line-height:.95;letter-spacing:-.035em;margin:0">News</h1>
+    <h1 style="font-size:clamp(48px,8vw,150px);font-weight:500;line-height:.95;letter-spacing:-.035em;margin:0">News</h1>
   </section>
   <section class="news-grid" style="padding-bottom:96px">
     <sc-for list="{{ news }}" as="n" hint-placeholder-count="6">
@@ -510,9 +515,9 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
 
 <!-- ═══ CONTACT ═══ -->
 <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
-<div data-screen-label="Contact" style="max-width:1200px;margin:0 auto;padding:0 32px">
-  <section style="padding:120px 0 140px;max-width:760px">
-    <h1 style="font-size:clamp(48px,9vw,116px);font-weight:500;line-height:.95;letter-spacing:-.035em;margin:0 0 40px">Join Us</h1>
+<div data-screen-label="Contact" style="max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter)">
+  <section style="padding:120px 0 140px;max-width:1000px">
+    <h1 style="font-size:clamp(48px,8vw,150px);font-weight:500;line-height:.95;letter-spacing:-.035em;margin:0 0 40px">Join Us</h1>
     <p style="font-size:clamp(18px,2vw,24px);line-height:1.45;color:var(--color-text);margin:0 0 24px;text-wrap:pretty">We welcome talented undergraduate students from Pomona College. Applications to join the Garza Lab for the Fall 2026 semester are now closed.</p>
     <p style="font-size:clamp(18px,2vw,24px);line-height:1.45;color:var(--color-text);margin:0;text-wrap:pretty">Students interested in rotating in the lab or learning more about our research projects are encouraged to contact <a href="mailto:rgarza@pomona.edu">Dr. Roberto Garza</a>.</p>
   </section>
@@ -522,7 +527,7 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts)docume
 </main>
 
 <footer style="background:var(--color-deep);color:var(--color-on-deep);margin-top:64px">
-  <div style="max-width:1200px;margin:0 auto;padding:96px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px 48px;align-items:start">
+  <div style="max-width:var(--page-max);margin:0 auto;padding:96px var(--gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px 48px;align-items:start">
     <div>
       <div style="font-size:clamp(26px,2.6vw,34px);font-weight:500;letter-spacing:-.02em;margin-bottom:28px;color:var(--color-primary)">Contact Us</div>
       <div style="display:flex;flex-direction:column;gap:18px;font-size:16px">
